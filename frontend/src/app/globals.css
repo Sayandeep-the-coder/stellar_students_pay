@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0B0F2E;
+  --color-surface: #131729;
+  --color-gold: #FFD700;
+  --color-violet: #7B2FFF;
+  --color-success: #00E676;
+  --color-error: #FF5252;
+  
+  --font-sans: "Space Grotesk", sans-serif;
+}
+
+:root {
+  --background: #0B0F2E;
+  --foreground: #FFFFFF;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-gold/20 rounded-2xl p-6;
+  }
+
+  .btn-primary {
+    @apply w-full py-4 bg-linear-to-r from-yellow-400 to-orange-400 text-black font-bold text-lg rounded-2xl transition-all duration-200 shadow-[0_0_20px_rgba(255,215,0,0.3)];
+  }
+  
+  .btn-primary:hover {
+    @apply shadow-[0_0_30px_rgba(255,215,0,0.5)] scale-[1.02];
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  }
+}
+
+.bg-gradient-mesh {
+  background-color: var(--background);
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(339,49%,30%,0.2) 0, transparent 50%);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile safe area spacing */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe-offset-2 {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Mobile touch targets */
+@media (max-width: 768px) {
+  .btn-primary {
+    min-height: 52px;
+    font-size: 1rem;
+  }
+
+  .glass-card {
+    padding: 1rem;
+  }
+
+  input, select, textarea {
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+  }
+}
+
+/* Animate scroll for landing page */
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
