@@ -18,9 +18,18 @@ import { GlassCard } from '@/components/shared/GlassCard';
 import { PrimaryButton } from '@/components/shared/PrimaryButton';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
+import { useAuthStore } from '@/lib/stores/auth.store';
 
 export default function LandingPage() {
   const router = useRouter();
+  const { user, token, hasHydrated } = useAuthStore();
+
+  React.useEffect(() => {
+    if (hasHydrated && user && token) {
+      router.push('/dashboard');
+    }
+  }, [hasHydrated, user, token, router]);
+
   return (
     <div className="min-h-screen bg-background selection:bg-gold/30 selection:text-gold">
       {/* Navigation */}

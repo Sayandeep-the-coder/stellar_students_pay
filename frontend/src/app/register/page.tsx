@@ -29,6 +29,7 @@ const colleges = [
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { user, token, hasHydrated } = useAuthStore();
   const [step, setStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -41,6 +42,12 @@ export default function RegisterPage() {
     walletPassword: '',
     referralCode: '',
   });
+
+  React.useEffect(() => {
+    if (hasHydrated && user && token) {
+      router.push('/dashboard');
+    }
+  }, [hasHydrated, user, token, router]);
 
   const nextStep = () => setStep(s => s + 1);
   const prevStep = () => setStep(s => s - 1);

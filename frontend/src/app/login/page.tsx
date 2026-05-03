@@ -11,12 +11,19 @@ import { useAuthStore } from '@/lib/stores/auth.store';
 
 export default function LoginPage() {
   const router = useRouter();
+  const { user, token, hasHydrated } = useAuthStore();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     phone: '',
     password: '',
   });
+
+  React.useEffect(() => {
+    if (hasHydrated && user && token) {
+      router.push('/dashboard');
+    }
+  }, [hasHydrated, user, token, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,7 +39,7 @@ export default function LoginPage() {
       toast.success('Welcome back!');
       router.push('/dashboard');
     } catch (error: any) {
-      toast.error(error.response?.data?.error || 'Registration failed.');
+      toast.error(error.response?.data?.error || 'Login failed.');
     } finally {
       setIsLoading(false);
     }
